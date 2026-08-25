@@ -1,0 +1,32 @@
+﻿services:
+  bookstore-db:
+    image: postgres:latest
+    container_name: bookstore-db
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=BookstoreDb
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d BookstoreDb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  bookstore-api:
+    build: .
+    container_name: bookstore-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:8080"
+    depends_on:
+      bookstore-db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

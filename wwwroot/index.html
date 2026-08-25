@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Yönetim Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="darkModeToggle" class="dark-mode-btn">🌙 Karanlık Mod</button>
+    <div class="container">
+        <h2>Kitap Ekle / Güncelle</h2>
+        <form id="bookForm">
+            <input type="hidden" id="bookId">
+            <input type="text" id="bookName" placeholder="Kitap Adı" required>
+            <input type="text" id="author" placeholder="Yazar" required>
+            <input type="text" id="category" placeholder="Kategori" required>
+            <input type="number" id="price" placeholder="Fiyat" step="0.01" required>
+            <input type="number" id="publishYear" placeholder="Basım Yılı" required>
+
+            <div class="button-group">
+                <button type="submit" id="submitBtn" class="btn-submit">Kitabı Kaydet</button>
+                
+                <button type="button" id="cancelBtn" class="btn-cancel gizli">İptal</button>
+            </div>
+        </form>
+
+        <div style="margin: 20px 0; padding: 15px; background-color: #e9ecef; border-radius: 5px; display: flex; align-items: center;">
+            <input type="checkbox" id="listeKutucugu" style="cursor: pointer; width: 20px; height: 20px;">
+            <label for="listeKutucugu" style="cursor: pointer; font-weight: bold; margin-left: 10px; font-size: 16px;">Tüm kitapları göster</label>
+        </div>
+
+       
+        <div class="book-list gizli" id="listeAlani">
+            <h2>Kitap Listesi</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Kitap Adı</th>
+                        <th>Yazar</th>
+                        <th>Kategori</th>
+                        <th>Fiyat</th>
+                        <th>Basım Yılı</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="bookTableBody"></tbody>
+            </table>
+            <div id="sayfalamaAlani" class="pagination"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
